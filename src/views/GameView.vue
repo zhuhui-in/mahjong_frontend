@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
 import AppLayout from '@/components/common/AppLayout.vue';
 import TableLayout from '@/components/mahjong/game/TableLayout.vue';
@@ -14,7 +14,7 @@ import WinResultBanner from '@/components/mahjong/game/WinResultBanner.vue';
 import { useGameStatusPolling } from '@/composables/useGameStatusPolling';
 import { useHeartbeat } from '@/composables/useHeartbeat';
 import { store } from '@/store';
-import { Popup } from '@/utils/popup';
+
 
 const route = useRoute();
 const { startPolling, stopPolling } = useGameStatusPolling();
@@ -25,24 +25,7 @@ const showChowPanel = ref(false);
 const chowTargetTile = ref('');
 const opButtonsRef = ref<InstanceType<typeof OperationButtons> | null>(null);
 
-// Detect the invalid state: it's our turn to discard but hand count is wrong.
-// handTiles.length % 3 must be 2 when discarding (draw/pong/chow always adds exactly
-// enough tiles to reach a multiple-of-3 + 2 total before a discard is due).
-const invalidHandCount = computed(
-  () =>
-    store.game.gamePhase === 'discarding' &&
-    store.game.currentPlayerId === store.player.playerId &&
-    store.game.handTiles.length % 3 !== 2
-);
 
-watch(invalidHandCount, (bad) => {
-  if (bad) {
-    Popup.showToast(
-      `手牌数量异常（${store.game.handTiles.length} 张），无法打牌`,
-      'fail'
-    );
-  }
-});
 
 onMounted(() => {
   // Ensure game ID is set in store (may come from URL if page is refreshed)
