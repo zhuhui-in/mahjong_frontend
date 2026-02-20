@@ -46,6 +46,7 @@ export interface GameState {
   gameStatus: 'playing' | 'ended' | null;
   gamePhase: 'drawing' | 'discarding' | 'operation' | null;
   currentPlayerId: string | null;
+  drawnTile: string | null;
   handTiles: string[];
   showTiles: ShowTileEntryState[];
   score: number;

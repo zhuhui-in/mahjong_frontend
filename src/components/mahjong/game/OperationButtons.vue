@@ -53,13 +53,21 @@ const showWin = computed(
     canWin(store.game.gamePhase === 'discarding') ||
     canWin(false)
 );
-const showPass = computed(() => store.game.gamePhase === 'operation');
+const showPass = computed(
+  () =>
+    store.game.gamePhase === 'operation' &&
+    store.game.pendingOps.some((op) => op.player_id === store.player.playerId)
+);
 
 async function handleDraw(): Promise<void> {
   loading.value = true;
   try {
     const result = await draw(roomId.value, playerId.value);
-    if (result.code !== 0) Popup.showToast(result.msg || '摸牌失败', 'fail');
+    if (result.code !== 0) {
+      Popup.showToast(result.msg || '摸牌失败', 'fail');
+    } else if (result.data?.drawn_tile) {
+      store.game.drawnTile = result.data.drawn_tile;
+    }
   } catch (err) {
     Popup.showToast(parseApiError(err).msg, 'fail');
   } finally {
@@ -75,7 +83,19 @@ async function handleDiscard(tile: string): Promise<void> {
   loading.value = true;
   try {
     const result = await discard(roomId.value, playerId.value, tile);
-    if (result.code !== 0) Popup.showToast(result.msg || '打牌失败', 'fail');
+    if (result.code !== 0) {
+      Popup.showToast(result.msg || '打牌失败', 'fail');
+    } else if (result.data) {
+      // Immediately apply the new phase/turn/pending-ops from the discard response
+      // so the UI transitions without waiting for the next polling cycle.
+      store.game.setGameStatus({
+        game_phase: result.data.phase,
+        ...(result.data.next_player_id !== undefined
+          ? { current_player_id: result.data.next_player_id }
+          : {}),
+        pending_ops: result.data.pending_ops ?? [],
+      });
+    }
   } catch (err) {
     Popup.showToast(parseApiError(err).msg, 'fail');
   } finally {
@@ -87,7 +107,17 @@ async function handlePong(): Promise<void> {
   loading.value = true;
   try {
     const result = await pong(roomId.value, playerId.value);
-    if (result.code !== 0) Popup.showToast(result.msg || '碰牌失败', 'fail');
+    if (result.code !== 0) {
+      Popup.showToast(result.msg || '碰牌失败', 'fail');
+    } else if (result.data) {
+      // After pong the backend moves the game into discarding phase for this player.
+      // Apply immediately so tile taps can trigger a discard without waiting for the poll.
+      store.game.setGameStatus({
+        game_phase: 'discarding',
+        current_player_id: result.data.current_player_id,
+        pending_ops: [],
+      });
+    }
   } catch (err) {
     Popup.showToast(parseApiError(err).msg, 'fail');
   } finally {

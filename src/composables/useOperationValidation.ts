@@ -40,6 +40,7 @@ export function useOperationValidation(): UseOperationValidationReturn {
     return (
       store.game.gamePhase === 'discarding' &&
       isSelf(store.game.currentPlayerId) &&
+      store.game.handTiles.length % 3 === 2 &&
       store.game.handTiles.includes(tile)
     );
   }

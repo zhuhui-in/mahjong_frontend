@@ -20,6 +20,7 @@ export function createGameState(): GameStateInstance {
     gameStatus: null,
     gamePhase: null,
     currentPlayerId: null,
+    drawnTile: null,
     handTiles: [],
     showTiles: [],
     score: 0,
@@ -37,6 +38,9 @@ export function createGameState(): GameStateInstance {
     }
     if (typeof payload.game_phase === 'string') {
       state.gamePhase = payload.game_phase as GameState['gamePhase'];
+      if (payload.game_phase !== 'discarding') {
+        state.drawnTile = null;
+      }
     }
     if (typeof payload.current_player_id === 'string') {
       state.currentPlayerId = payload.current_player_id;
@@ -71,6 +75,7 @@ export function createGameState(): GameStateInstance {
     state.gameStatus = null;
     state.gamePhase = null;
     state.currentPlayerId = null;
+    state.drawnTile = null;
     state.handTiles = [];
     state.showTiles = [];
     state.score = 0;
