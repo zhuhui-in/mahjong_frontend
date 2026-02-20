@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed, watch } from 'vue';
 import { store } from '@/store';
 import { kong } from '@/api/game';
 import { Popup } from '@/utils/popup';
@@ -17,6 +17,15 @@ const emit = defineEmits<{
 const kongType = ref<'ming' | 'bu' | 'an'>('ming');
 const targetTile = ref('');
 const loading = ref(false);
+
+// Reset selection whenever the type changes or the panel opens fresh.
+watch(kongType, () => { targetTile.value = ''; });
+watch(() => props.show, (visible) => {
+  if (visible) {
+    kongType.value = 'ming';
+    targetTile.value = '';
+  }
+});
 
 const kongTypeOptions = [
   { text: '明杠（别人打出）', value: 'ming' },
@@ -58,6 +67,19 @@ async function handleConfirm(): Promise<void> {
     if (result.code !== 0) {
       Popup.showToast(result.msg || '杠牌失败', 'fail');
     } else {
+      // All three kong types follow the same rule: kong → auto-draw → discard.
+      // Apply the new phase and drawn tile immediately so the player can discard
+      // without waiting for the next polling cycle.
+      if (result.data) {
+        store.game.setGameStatus({
+          game_phase: 'discarding',
+          current_player_id: result.data.current_player_id,
+          pending_ops: [],
+        });
+        if (result.data.drawn_tile) {
+          store.game.drawnTile = result.data.drawn_tile;
+        }
+      }
       emit('update:show', false);
       emit('done');
     }
