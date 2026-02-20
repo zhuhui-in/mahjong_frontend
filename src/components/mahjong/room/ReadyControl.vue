@@ -19,7 +19,7 @@ const isReady = computed(() => selfPlayer.value?.is_ready ?? false);
 const canStart = computed(() => {
   const total = store.room.players.length;
   const allReady = total === 4 && store.room.players.every((p) => p.is_ready);
-  return store.player.isHost && allReady;
+  return store.player.isHost && allReady && store.room.roomStatus === 'waiting';
 });
 
 async function handleReady(): Promise<void> {
