@@ -1,0 +1,37 @@
+<svg width="146" height="144" viewBox="0 0 146 144" xmlns="http://www.w3.org/2000/svg">
+  <!-- Top left green broken stick (2 parts = 1 stick) -->
+  <rect x="35" y="20" width="20" height="25" fill="#009933" stroke="black" stroke-width="1"/>
+  <rect x="35" y="30" width="20" height="5" fill="white"/>
+  <rect x="35" y="40" width="20" height="5" fill="white"/>
+  
+  <rect x="35" y="50" width="20" height="25" fill="#009933" stroke="black" stroke-width="1"/>
+  <rect x="35" y="60" width="20" height="5" fill="white"/>
+  <rect x="35" y="70" width="20" height="5" fill="white"/>
+  
+  <!-- Top right green broken stick (2 parts = 1 stick) -->
+  <rect x="91" y="20" width="20" height="25" fill="#009933" stroke="black" stroke-width="1"/>
+  <rect x="91" y="30" width="20" height="5" fill="white"/>
+  <rect x="91" y="40" width="20" height="5" fill="white"/>
+  
+  <rect x="91" y="50" width="20" height="25" fill="#009933" stroke="black" stroke-width="1"/>
+  <rect x="91" y="60" width="20" height="5" fill="white"/>
+  <rect x="91" y="70" width="20" height="5" fill="white"/>
+  
+  <!-- Bottom left blue broken stick (2 parts = 1 stick) -->
+  <rect x="35" y="80" width="20" height="25" fill="#00008B" stroke="black" stroke-width="1"/>
+  <rect x="35" y="90" width="20" height="5" fill="white"/>
+  <rect x="35" y="100" width="20" height="5" fill="white"/>
+  
+  <rect x="35" y="110" width="20" height="25" fill="#00008B" stroke="black" stroke-width="1"/>
+  <rect x="35" y="120" width="20" height="5" fill="white"/>
+  <rect x="35" y="130" width="20" height="5" fill="white"/>
+  
+  <!-- Bottom right blue broken stick (2 parts = 1 stick) -->
+  <rect x="91" y="80" width="20" height="25" fill="#00008B" stroke="black" stroke-width="1"/>
+  <rect x="91" y="90" width="20" height="5" fill="white"/>
+  <rect x="91" y="100" width="20" height="5" fill="white"/>
+  
+  <rect x="91" y="110" width="20" height="25" fill="#00008B" stroke="black" stroke-width="1"/>
+  <rect x="91" y="120" width="20" height="5" fill="white"/>
+  <rect x="91" y="130" width="20" height="5" fill="white"/>
+</svg>

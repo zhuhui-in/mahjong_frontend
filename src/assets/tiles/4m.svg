@@ -1,0 +1,11 @@
+<svg width="146" height="144" viewBox="0 0 146 144" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background tile (off-white) -->
+  <rect width="146" height="144" fill="#f8f5f0" rx="8" ry="8"/>
+  
+  
+  <!-- Blue "四" character -->
+  <text x="73" y="52" font-family="serif" font-size="48" fill="#0000cd" text-anchor="middle" font-weight="bold">四</text>
+  
+  <!-- Red "萬" character -->
+  <text x="73" y="110" font-family="serif" font-size="60" fill="#8b0000" text-anchor="middle" font-weight="bold">萬</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg width="146" height="144" viewBox="0 0 146 144" xmlns="http://www.w3.org/2000/svg">
+  <!-- Blue stick -->
+  <rect x="65" y="20" width="20" height="40" fill="#00008B" stroke="black" stroke-width="1"/>
+  <rect x="65" y="30" width="20" height="10" fill="white"/>
+  <rect x="65" y="50" width="20" height="10" fill="white"/>
+  <!-- Green sticks -->
+  <rect x="45" y="80" width="20" height="40" fill="#009933" stroke="black" stroke-width="1"/>
+  <rect x="45" y="90" width="20" height="10" fill="white"/>
+  <rect x="45" y="110" width="20" height="10" fill="white"/>
+  
+  <rect x="85" y="80" width="20" height="40" fill="#009933" stroke="black" stroke-width="1"/>
+  <rect x="85" y="90" width="20" height="10" fill="white"/>
+  <rect x="85" y="110" width="20" height="10" fill="white"/>
+</svg>

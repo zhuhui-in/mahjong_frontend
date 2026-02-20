@@ -1,0 +1,75 @@
+<script setup lang="ts">
+import { ref, onMounted, onUnmounted } from 'vue';
+import { useRoute } from 'vue-router';
+import AppLayout from '@/components/common/AppLayout.vue';
+import TableLayout from '@/components/mahjong/game/TableLayout.vue';
+import HandTiles from '@/components/mahjong/game/HandTiles.vue';
+import DiscardPile from '@/components/mahjong/game/DiscardPile.vue';
+import ShowTiles from '@/components/mahjong/game/ShowTiles.vue';
+import OperationButtons from '@/components/mahjong/game/OperationButtons.vue';
+import TurnIndicator from '@/components/mahjong/game/TurnIndicator.vue';
+import KongPanel from '@/components/mahjong/game/KongPanel.vue';
+import WinResultBanner from '@/components/mahjong/game/WinResultBanner.vue';
+import { useGameStatusPolling } from '@/composables/useGameStatusPolling';
+import { useHeartbeat } from '@/composables/useHeartbeat';
+import { store } from '@/store';
+
+const route = useRoute();
+const { startPolling, stopPolling } = useGameStatusPolling();
+const { start: startHeartbeat, stop: stopHeartbeat } = useHeartbeat();
+
+const showKongPanel = ref(false);
+const opButtonsRef = ref<InstanceType<typeof OperationButtons> | null>(null);
+
+onMounted(() => {
+  // Ensure game ID is set in store (may come from URL if page is refreshed)
+  const gameId = route.params.gameId as string;
+  if (gameId && !store.game.gameId) {
+    store.game.setGameStatus({ game_id: gameId });
+  }
+  startPolling();
+  startHeartbeat();
+});
+
+onUnmounted(() => {
+  stopPolling();
+  stopHeartbeat();
+});
+
+function handleDiscard(tile: string): void {
+  opButtonsRef.value?.handleDiscard(tile);
+}
+</script>
+
+<template>
+  <AppLayout>
+    <div class="game-view">
+      <TurnIndicator />
+
+      <TableLayout>
+        <DiscardPile />
+      </TableLayout>
+
+      <ShowTiles />
+
+      <OperationButtons
+        ref="opButtonsRef"
+        @request-kong="showKongPanel = true"
+      />
+
+      <HandTiles @discard="handleDiscard" />
+
+      <KongPanel v-model:show="showKongPanel" />
+      <WinResultBanner />
+    </div>
+  </AppLayout>
+</template>
+
+<style scoped>
+.game-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: 8px;
+}
+</style>

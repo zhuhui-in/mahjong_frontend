@@ -1,0 +1,33 @@
+<svg width="146" height="144" viewBox="0 0 146 144" xmlns="http://www.w3.org/2000/svg">
+  <!-- Body -->
+  <path d="M70,120 C65,115 60,110 55,105 C50,100 45,95 40,90 C35,85 30,80 25,75 C20,70 15,65 20,60 C25,55 30,50 35,45 C40,40 45,35 50,30 C55,25 60,20 65,25 C70,30 75,35 80,40 C85,45 90,50 95,55 C100,60 105,65 110,70 C115,75 120,80 115,85 C110,90 105,95 100,100 C95,105 90,110 85,115 C80,120 75,125 70,120 Z" fill="#D92B2B"/>
+  <!-- Head -->
+  <circle cx="50" cy="40" r="15" fill="#D92B2B"/>
+  <!-- Eye -->
+  <circle cx="45" cy="38" r="3" fill="white"/>
+  <circle cx="44" cy="37" r="1.5" fill="black"/>
+  <!-- Beak -->
+  <path d="M40,40 L35,45 L40,50 Z" fill="#FFD700"/>
+  <!-- Tail feathers -->
+  <circle cx="70" cy="20" r="8" fill="#009933"/>
+  <circle cx="80" cy="18" r="8" fill="#009933"/>
+  <circle cx="90" cy="20" r="8" fill="#009933"/>
+  <circle cx="100" cy="22" r="8" fill="#009933"/>
+  <circle cx="110" cy="20" r="8" fill="#009933"/>
+  <!-- Feather eyes -->
+  <circle cx="70" cy="20" r="3" fill="white"/>
+  <circle cx="80" cy="18" r="3" fill="white"/>
+  <circle cx="90" cy="20" r="3" fill="white"/>
+  <circle cx="100" cy="22" r="3" fill="white"/>
+  <circle cx="110" cy="20" r="3" fill="white"/>
+  <circle cx="70" cy="20" r="1.5" fill="black"/>
+  <circle cx="80" cy="18" r="1.5" fill="black"/>
+  <circle cx="90" cy="20" r="1.5" fill="black"/>
+  <circle cx="100" cy="22" r="1.5" fill="black"/>
+  <circle cx="110" cy="20" r="1.5" fill="black"/>
+  <!-- Legs -->
+  <line x1="60" y1="120" x2="60" y2="135" stroke="#D92B2B" stroke-width="3"/>
+  <line x1="75" y1="120" x2="75" y2="135" stroke="#D92B2B" stroke-width="3"/>
+  <line x1="58" y1="135" x2="62" y2="135" stroke="#D92B2B" stroke-width="3"/>
+  <line x1="73" y1="135" x2="77" y2="135" stroke="#D92B2B" stroke-width="3"/>
+</svg>

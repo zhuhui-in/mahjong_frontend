@@ -1,0 +1,16 @@
+<svg width="146" height="144" viewBox="0 0 146 144" xmlns="http://www.w3.org/2000/svg">
+  <rect width="146" height="144" fill="#f8f5f0" rx="8" ry="8"/>
+  <!-- 6 dots, 12 circles total (green top row, red bottom row) -->
+  <circle cx="46" cy="48" r="16" fill="#4CAF50" stroke="#000" stroke-width="1.5"/>
+  <circle cx="73" cy="48" r="16" fill="#4CAF50" stroke="#000" stroke-width="1.5"/>
+  <circle cx="100" cy="48" r="16" fill="#4CAF50" stroke="#000" stroke-width="1.5"/>
+  <circle cx="46" cy="96" r="16" fill="#d62828" stroke="#000" stroke-width="1.5"/>
+  <circle cx="73" cy="96" r="16" fill="#d62828" stroke="#000" stroke-width="1.5"/>
+  <circle cx="100" cy="96" r="16" fill="#d62828" stroke="#000" stroke-width="1.5"/>
+  <circle cx="46" cy="48" r="8" fill="#fff"/>
+  <circle cx="73" cy="48" r="8" fill="#fff"/>
+  <circle cx="100" cy="48" r="8" fill="#fff"/>
+  <circle cx="46" cy="96" r="8" fill="#fff"/>
+  <circle cx="73" cy="96" r="8" fill="#fff"/>
+  <circle cx="100" cy="96" r="8" fill="#fff"/>
+</svg>

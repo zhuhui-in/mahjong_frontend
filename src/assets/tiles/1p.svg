@@ -1,0 +1,8 @@
+<svg width="146" height="144" viewBox="0 0 146 144" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background tile -->
+  <rect width="146" height="144" fill="#f8f5f0" rx="8" ry="8"/>
+  <!-- 1 dot (red) -->
+  <circle cx="73" cy="72" r="28" fill="#d62828" stroke="#000" stroke-width="2"/>
+  <circle cx="73" cy="72" r="18" fill="#fff"/>
+  <circle cx="73" cy="72" r="8" fill="#d62828"/>
+</svg>

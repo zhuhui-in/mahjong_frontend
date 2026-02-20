@@ -1,0 +1,8 @@
+<!-- 北 (North) - No top number/character -->
+<svg width="146" height="144" viewBox="0 0 146 144" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background tile (off-white with rounded corners) -->
+  <rect width="146" height="144" fill="#f8f5f0" rx="8" ry="8"/>
+  
+  <!-- Only directional character (dark red "北" - centered) -->
+  <text x="73" y="86" font-family="SimSun, serif" font-size="60" fill="#8b0000" text-anchor="middle" font-weight="bold">北</text>
+</svg>

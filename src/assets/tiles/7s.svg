@@ -1,0 +1,36 @@
+<svg width="146" height="144" viewBox="0 0 146 144" xmlns="http://www.w3.org/2000/svg">
+  <!-- 九宫格布局说明：
+       第一行：[空, 红条, 空]
+       第二行：[绿条, 绿条, 蓝条]
+       第三行：[蓝条, 绿条, 蓝条]
+       总计：7根条（符合7条要求）
+  -->
+  
+  <!-- 第一行第二个位置：红条 (第1根) -->
+  <rect x="65" y="15" width="15" height="40" fill="#D92B2B" stroke="black" stroke-width="1"/>
+  <rect x="65" y="25" width="15" height="5" fill="white"/>
+  
+  <!-- 第二行第一个位置：绿条 (第2根) -->
+  <rect x="40" y="55" width="15" height="40" fill="#009933" stroke="black" stroke-width="1"/>
+  <rect x="40" y="65" width="15" height="5" fill="white"/>
+  
+  <!-- 第二行第二个位置：绿条 (第3根) -->
+  <rect x="65" y="55" width="15" height="40" fill="#009933" stroke="black" stroke-width="1"/>
+  <rect x="65" y="65" width="15" height="5" fill="white"/>
+  
+  <!-- 第二行第三个位置：蓝条 (第4根) -->
+  <rect x="90" y="55" width="15" height="40" fill="#00008B" stroke="black" stroke-width="1"/>
+  <rect x="90" y="65" width="15" height="5" fill="white"/>
+  
+  <!-- 第三行第一个位置：蓝条 (第5根) -->
+  <rect x="40" y="95" width="15" height="40" fill="#00008B" stroke="black" stroke-width="1"/>
+  <rect x="40" y="105" width="15" height="5" fill="white"/>
+  
+  <!-- 第三行第二个位置：绿条 (第6根) -->
+  <rect x="65" y="95" width="15" height="40" fill="#009933" stroke="black" stroke-width="1"/>
+  <rect x="65" y="105" width="15" height="5" fill="white"/>
+  
+  <!-- 第三行第三个位置：蓝条 (第7根) -->
+  <rect x="90" y="95" width="15" height="40" fill="#00008B" stroke="black" stroke-width="1"/>
+  <rect x="90" y="105" width="15" height="5" fill="white"/>
+</svg>
