@@ -21,10 +21,11 @@ describe('useOperationValidation', () => {
   // ─── canDiscard ──────────────────────────────────────────────────────────
   describe('canDiscard', () => {
     it('returns true when phase=discarding, current player=self, tile in hand', () => {
+      // 14 tiles: length % 3 === 2, which is the valid state for discarding
       store.game.setGameStatus({
         game_phase: 'discarding',
         current_player_id: SELF,
-        hand_tiles: ['3m', '4m', '5m'],
+        hand_tiles: ['3m', '4m', '5m', '1m', '2m', '6m', '7m', '8m', '1p', '2p', '3p', '4p', '5p', '6p'],
       });
       expect(validation.canDiscard('3m')).toBe(true);
     });
