@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import AppLayout from '@/components/common/AppLayout.vue';
 import RoomInfo from '@/components/mahjong/room/RoomInfo.vue';
 import PlayerList from '@/components/mahjong/room/PlayerList.vue';
@@ -13,6 +13,7 @@ import { Popup } from '@/utils/popup';
 import { parseApiError } from '@/utils/error';
 
 const route = useRoute();
+const router = useRouter();
 const { start: startHeartbeat, stop: stopHeartbeat } = useHeartbeat();
 const { leaveAndRedirect } = useLeaveRoom();
 
@@ -26,9 +27,20 @@ async function fetchRoomInfo(): Promise<void> {
     const result = await getRoomInfo(roomId);
     if (result.code === 0 && result.data) {
       store.room.setRoomInfo(result.data);
+      if (result.data.room_status === 'playing') {
+        stopPolling();
+        await router.push(`/game/${roomId}`);
+      }
     }
   } catch (err) {
     console.warn('[RoomWaitView] fetchRoomInfo error', parseApiError(err));
+  }
+}
+
+function stopPolling(): void {
+  if (pollTimer) {
+    clearInterval(pollTimer);
+    pollTimer = null;
   }
 }
 
@@ -51,10 +63,7 @@ onMounted(async () => {
 
 onUnmounted(() => {
   stopHeartbeat();
-  if (pollTimer) {
-    clearInterval(pollTimer);
-    pollTimer = null;
-  }
+  stopPolling();
 });
 </script>
 
